@@ -271,7 +271,7 @@ jobs:
       # latter's cache is a proprietary component under its own terms of use.
       # With caching off it is never loaded, and setup-gradle still validates
       # the wrapper jar against Gradle's published checksums.
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
@@ -429,7 +429,7 @@ jobs:
       # exist yet: without it the action creates the tag on the default
       # branch as it stands at publish time, not on the commit that was built.
       - name: Publish
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', env.VERSION) || github.ref_name }}
           target_commitish: ${{ github.sha }}
