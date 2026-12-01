@@ -4,8 +4,8 @@ go 1.26.0
 
 require (
 	github.com/godbus/dbus/v5 v5.2.4
-	github.com/wailsapp/wails/v2 v2.17.0
-	golang.org/x/sys v0.49.0
+	github.com/wailsapp/wails/v2 v2.17.1
+	golang.org/x/sys v0.50.0
 )
 
 require (
