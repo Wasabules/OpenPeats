@@ -55,8 +55,8 @@ enough.
 cd desktop
 go test ./internal/... -v                          # unit tests, no hardware
 go test ./internal/peats -run TestVectorsEQBand -v  # a single test
-PEATS_MAC=98:80:BB:40:D4:ED go test ./internal/peats -run TestLive -v   # needs the earbuds
-PEATS_MAC=98:80:BB:40:D4:ED go test ./internal/freedesktop -run TestLive -v   # real BlueZ, paired is enough
+PEATS_MAC=98:80:BB:12:34:56 go test ./internal/peats -run TestLive -v   # needs the earbuds
+PEATS_MAC=98:80:BB:12:34:56 go test ./internal/freedesktop -run TestLive -v   # real BlueZ, paired is enough
 ```
 
 `internal/freedesktop` is tested against a `dbus-daemon` each test starts for
@@ -114,8 +114,8 @@ The frontend needs the Wails bindings (`frontend/wailsjs/`, git-ignored):
 ```bash
 cd desktop
 go build ./cmd/peatsctl
-./peatsctl -addr 98:80:BB:40:D4:ED           # read only
-./peatsctl -addr 98:80:BB:40:D4:ED -anc 1    # write the ANC mode, then read back
+./peatsctl -addr 98:80:BB:12:34:56           # read only
+./peatsctl -addr 98:80:BB:12:34:56 -anc 1    # write the ANC mode, then read back
 ./peatsctl                                   # no address: lists the paired audio devices
 ```
 

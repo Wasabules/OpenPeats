@@ -85,7 +85,7 @@ func connectFake(t *testing.T, f *fakeConn, cb Callbacks) *Client {
 	defaultTimeout = 150 * time.Millisecond
 	t.Cleanup(func() { dialRFCOMM, settleDelay, defaultTimeout = prevDial, prevSettle, prevTimeout })
 
-	c, err := Connect("98:80:BB:40:D4:ED", 11, cb)
+	c, err := Connect("98:80:BB:12:34:56", 11, cb)
 	if err != nil {
 		t.Fatalf("Connect: %v", err)
 	}
@@ -270,7 +270,7 @@ func TestConnectFailsWhenTheLinkDropsDuringSettle(t *testing.T) {
 	settleDelay = 50 * time.Millisecond
 	defer func() { dialRFCOMM, settleDelay = prevDial, prevSettle }()
 
-	if c, err := Connect("98:80:BB:40:D4:ED", 11, Callbacks{}); !errors.Is(err, ErrNotConnected) {
+	if c, err := Connect("98:80:BB:12:34:56", 11, Callbacks{}); !errors.Is(err, ErrNotConnected) {
 		if c != nil {
 			c.Close()
 		}

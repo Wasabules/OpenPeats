@@ -4,7 +4,7 @@
 // exercises connection, reads and, on request, a write, without depending on
 // the graphical interface.
 //
-//	peatsctl -addr 98:80:BB:40:D4:ED
+//	peatsctl -addr 98:80:BB:12:34:56
 //	peatsctl -addr ... -anc 1
 //	peatsctl -addr ... -lang fr
 package main

@@ -28,7 +28,7 @@ import java.io.IOException
  */
 @OptIn(ExperimentalCoroutinesApi::class, kotlinx.coroutines.DelicateCoroutinesApi::class)
 class EarbudsSessionTest {
-    private val address = "98:80:BB:40:D4:ED"
+    private val address = "98:80:BB:12:34:56"
     private val thread = newSingleThreadContext("session")
     private val scope = CoroutineScope(SupervisorJob() + thread)
     private val earbuds = FakeEarbuds()

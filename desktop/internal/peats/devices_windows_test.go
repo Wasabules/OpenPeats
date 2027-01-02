@@ -25,10 +25,10 @@ func TestBluetoothAPIStructSizes(t *testing.T) {
 }
 
 func TestBTHAddrRoundTrip(t *testing.T) {
-	addr := [6]byte{0x98, 0x80, 0xBB, 0x40, 0xD4, 0xED}
+	addr := [6]byte{0x98, 0x80, 0xBB, 0x12, 0x34, 0x56}
 	bt := toBTHAddr(addr)
-	if bt != 0x9880BB40D4ED {
-		t.Errorf("toBTHAddr = %#x, want 0x9880bb40d4ed", bt)
+	if bt != 0x9880BB123456 {
+		t.Errorf("toBTHAddr = %#x, want 0x9880bb123456", bt)
 	}
 	if got := fromBTHAddr(bt); got != addr {
 		t.Errorf("fromBTHAddr = % X, want % X", got, addr)

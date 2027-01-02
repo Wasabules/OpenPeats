@@ -17,18 +17,18 @@ import (
 // happens in the Linux transport, because Windows wants a 64-bit integer in
 // reading order instead.
 func TestParseMACKeepsNaturalOrder(t *testing.T) {
-	got, err := ParseMAC("98:80:BB:40:D4:ED")
+	got, err := ParseMAC("98:80:BB:12:34:56")
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := [6]byte{0x98, 0x80, 0xBB, 0x40, 0xD4, 0xED}
+	want := [6]byte{0x98, 0x80, 0xBB, 0x12, 0x34, 0x56}
 	if got != want {
 		t.Errorf("ParseMAC = %X, want %X", got, want)
 	}
 }
 
 func TestParseMACRejectsGarbage(t *testing.T) {
-	for _, s := range []string{"", "98:80:BB:40:D4", "zz:80:BB:40:D4:ED"} {
+	for _, s := range []string{"", "98:80:BB:12:34", "zz:80:BB:12:34:56"} {
 		if _, err := ParseMAC(s); err == nil {
 			t.Errorf("ParseMAC(%q) should have failed", s)
 		}
@@ -80,7 +80,7 @@ func TestExchangesFailFastAfterLoss(t *testing.T) {
 
 // --- Integration test: requires the earbuds to be powered on. ---
 //
-//	PEATS_MAC=98:80:BB:40:D4:ED go test ./internal/peats -run TestLive -v
+//	PEATS_MAC=98:80:BB:12:34:56 go test ./internal/peats -run TestLive -v
 
 func TestLiveReadState(t *testing.T) {
 	mac := os.Getenv("PEATS_MAC")

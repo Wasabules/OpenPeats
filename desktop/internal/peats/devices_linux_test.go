@@ -13,9 +13,9 @@ func TestPairedFromBlueZ(t *testing.T) {
 		"/org/bluez/hci0": {
 			"org.bluez.Adapter1": {"Address": dbus.MakeVariant("00:1A:7D:DA:71:13")},
 		},
-		"/org/bluez/hci0/dev_98_80_BB_40_D4_ED": {
+		"/org/bluez/hci0/dev_98_80_BB_12_34_56": {
 			"org.bluez.Device1": {
-				"Address":   dbus.MakeVariant("98:80:BB:40:D4:ED"),
+				"Address":   dbus.MakeVariant("98:80:BB:12:34:56"),
 				"Alias":     dbus.MakeVariant("My earbuds"),
 				"Name":      dbus.MakeVariant("SOUNDPEATS H3"),
 				"Paired":    dbus.MakeVariant(true),
@@ -49,10 +49,10 @@ func TestPairedFromBlueZ(t *testing.T) {
 		t.Fatalf("got %d devices, want the 2 paired ones: %v", len(got), got)
 	}
 	want := pairedDevice{
-		Device: Device{Name: "My earbuds", Address: "98:80:BB:40:D4:ED", Connected: true},
+		Device: Device{Name: "My earbuds", Address: "98:80:BB:12:34:56", Connected: true},
 		class:  0x240404,
 	}
-	if d := got["98:80:BB:40:D4:ED"]; d != want {
+	if d := got["98:80:BB:12:34:56"]; d != want {
 		t.Errorf("earbuds = %+v, want %+v", d, want)
 	}
 	if d := got["AA:BB:CC:DD:EE:FF"]; d.Name != "Speaker" || d.Connected || d.class != 0 {

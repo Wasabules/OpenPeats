@@ -23,7 +23,7 @@ not apply.
 
 ```bash
 go test ./internal/... -v                          # unit tests, no hardware
-PEATS_MAC=98:80:BB:40:D4:ED go test ./internal/peats -run TestLive -v
+PEATS_MAC=98:80:BB:12:34:56 go test ./internal/peats -run TestLive -v
 ```
 
 The unit tests decode frames **actually captured** on the H3: battery reply,
@@ -42,9 +42,9 @@ that package *before* compiling the frontend.
 
 ```bash
 go build ./cmd/peatsctl
-./peatsctl -addr 98:80:BB:40:D4:ED           # read only
-./peatsctl -addr 98:80:BB:40:D4:ED -anc 1    # write the ANC mode, then read back
-./peatsctl -addr 98:80:BB:40:D4:ED -lang fr  # French output
+./peatsctl -addr 98:80:BB:12:34:56           # read only
+./peatsctl -addr 98:80:BB:12:34:56 -anc 1    # write the ANC mode, then read back
+./peatsctl -addr 98:80:BB:12:34:56 -lang fr  # French output
 ./peatsctl                                   # no address: lists the paired audio devices
 ```
 

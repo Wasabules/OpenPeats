@@ -70,7 +70,7 @@ var (
 	ErrUnsupported = errors.New("RFCOMM transport unavailable on this platform")
 )
 
-// ParseMAC turns "98:80:BB:40:D4:ED" into a byte array, most significant byte
+// ParseMAC turns "98:80:BB:12:34:56" into a byte array, most significant byte
 // first.
 //
 // Careful: each platform API expects a different order. Linux wants it

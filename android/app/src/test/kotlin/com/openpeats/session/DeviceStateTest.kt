@@ -26,7 +26,7 @@ class DeviceStateTest {
     @Test
     fun knownEarbudsSurviveARoundTrip() {
         val k = KnownEarbuds(
-            address = "98:80:BB:40:D4:ED",
+            address = "98:80:BB:12:34:56",
             name = "SOUNDPEATS H3",
             batteryLeft = 80,
             batteryRight = 75,

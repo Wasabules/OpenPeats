@@ -27,8 +27,8 @@ func TestIsAudioVideo(t *testing.T) {
 }
 
 func TestFormatMACRoundTrip(t *testing.T) {
-	const s = "98:80:BB:40:D4:ED"
-	addr, err := ParseMAC("98:80:bb:40:d4:ed")
+	const s = "98:80:BB:12:34:56"
+	addr, err := ParseMAC("98:80:bb:12:34:56")
 	if err != nil {
 		t.Fatal(err)
 	}

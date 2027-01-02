@@ -349,8 +349,8 @@ func startBlueZ(t *testing.T, conn *dbus.Conn) *fakeBlueZ {
 	b := &fakeBlueZ{conn: conn, provider: make(chan dbus.Sender, 4)}
 	objects := managedObjects{
 		"/org/bluez/hci0": {"org.bluez.Adapter1": {}},
-		"/org/bluez/hci0/dev_98_80_BB_40_D4_ED": {"org.bluez.Device1": {
-			"Address": dbus.MakeVariant("98:80:BB:40:D4:ED"),
+		"/org/bluez/hci0/dev_98_80_BB_12_34_56": {"org.bluez.Device1": {
+			"Address": dbus.MakeVariant("98:80:BB:12:34:56"),
 			"Adapter": dbus.MakeVariant(dbus.ObjectPath("/org/bluez/hci0")),
 		}},
 		"/org/bluez/hci0/dev_AA_AA_AA_AA_AA_AA": {
@@ -417,7 +417,7 @@ func TestBatteryProviderPublishesThroughBlueZ(t *testing.T) {
 	case <-time.After(300 * time.Millisecond):
 	}
 
-	p.Set("98:80:bb:40:d4:ed", 80)
+	p.Set("98:80:bb:12:34:56", 80)
 	var provider dbus.Sender
 	select {
 	case provider = <-bluez.provider:
@@ -425,23 +425,23 @@ func TestBatteryProviderPublishesThroughBlueZ(t *testing.T) {
 		t.Fatal("the provider never registered with the adapter")
 	}
 
-	path := batteryRoot + "/dev_98_80_BB_40_D4_ED"
+	path := batteryRoot + "/dev_98_80_BB_12_34_56"
 	objs := bluez.batteries(t, provider)
 	props := objs[path][batteryProviderInterface]
 	if props["Percentage"].Value() != byte(80) ||
-		props["Device"].Value() != dbus.ObjectPath("/org/bluez/hci0/dev_98_80_BB_40_D4_ED") {
+		props["Device"].Value() != dbus.ObjectPath("/org/bluez/hci0/dev_98_80_BB_12_34_56") {
 		t.Fatalf("battery object = %v", objs)
 	}
 
 	sigs := listen(t, bluez.conn, dbus.WithMatchSender(string(provider)))
-	p.Set("98:80:BB:40:D4:ED", 75)
+	p.Set("98:80:BB:12:34:56", 75)
 	sig := sigs.next(t, propertiesInterface+".PropertiesChanged")
 	if sig.Path != path || sig.Body[1].(map[string]dbus.Variant)["Percentage"].Value() != byte(75) {
 		t.Fatalf("PropertiesChanged on %s: %v", sig.Path, sig.Body)
 	}
 
 	// The link went down: the level is withdrawn, not left to go stale.
-	p.Set("98:80:BB:40:D4:ED", -1)
+	p.Set("98:80:BB:12:34:56", -1)
 	sig = sigs.next(t, objectManagerInterface+".InterfacesRemoved")
 	if sig.Body[0] != path {
 		t.Fatalf("InterfacesRemoved for %v", sig.Body[0])
@@ -452,7 +452,7 @@ func TestBatteryProviderPublishesThroughBlueZ(t *testing.T) {
 
 	// Back again: the provider is registered already, so the object is
 	// announced rather than registered a second time.
-	p.Set("98:80:BB:40:D4:ED", 70)
+	p.Set("98:80:BB:12:34:56", 70)
 	sig = sigs.next(t, objectManagerInterface+".InterfacesAdded")
 	if sig.Body[0] != path {
 		t.Fatalf("InterfacesAdded for %v", sig.Body[0])

@@ -12,7 +12,7 @@ import (
 // register a provider, nor whether BlueZ accepts the level. The earbuds must
 // be paired; they need not be connected.
 //
-//	PEATS_MAC=98:80:BB:40:D4:ED go test ./internal/freedesktop -run TestLive -v
+//	PEATS_MAC=98:80:BB:12:34:56 go test ./internal/freedesktop -run TestLive -v
 func TestLiveBatteryProvider(t *testing.T) {
 	mac := os.Getenv("PEATS_MAC")
 	if mac == "" {
