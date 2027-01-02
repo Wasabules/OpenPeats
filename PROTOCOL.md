@@ -1,6 +1,6 @@
 # SoundPEATS control protocol — reverse engineering
 
-Target: SOUNDPEATS H3 (`98:80:BB:40:D4:ED`)
+Target: SOUNDPEATS H3
 Source: `com.xingkeqi.peats` v1.9.39 (versionCode 9921088), pulled over ADB root
 from a Redmi Note 10 (LineageOS, `sweet`).
 
@@ -53,7 +53,7 @@ on BR/EDR.
 | Notify | `00001102-D102-11E1-9B23-00025B00A5A5` |
 
 BLE address == A2DP address: **verified on the H3**. A `scan le` picks up
-advertisements on `98:80:BB:40:D4:ED` (RSSI ~-53 dBm, ManufacturerData key
+advertisements on its A2DP address (RSSI ~-53 dBm, ManufacturerData key
 `0x000E`) while A2DP is active on the same address.
 
 ⚠ `getLdac`/`setLdac`/`getLeAudio`/`setLeAudio` are **empty stubs** in the BLE
